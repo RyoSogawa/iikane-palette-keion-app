@@ -2,7 +2,7 @@
 いいかねパレット軽音部アプリ
 
 ## Environment
-- Node.js v24.22.3
+- Node.js v24.24.0
 - pnpm v10.34.7
 - Next.js
 - tRPC
