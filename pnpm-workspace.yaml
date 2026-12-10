@@ -23,6 +23,13 @@ trustPolicyExclude:
   #   provenance があるのは先に出た 4.x 系だけ。dev 依存のみ。
   - 'eslint-import-resolver-typescript@3.10.1'
 
+# cross-spawn 7.0.x の Windows でのコマンド・引数インジェクション
+#   (CVE-2026-137199 / CVE-2026-137198 / CVE-2026-137197) を 7.1.1 以上で塞ぐ。
+#   eslint と execa (lint-staged 経由) の間接依存で、pnpm update では無関係な
+#   依存まで再解決されるため override で固定する。両親の範囲は ^7.0.x なので互換。
+overrides:
+  'cross-spawn@>=7.0.0 <7.1.1': '^7.1.1'
+
 # Prisma のエンジンはルートの postinstall (prisma generate) が必要に応じて取得し、
 # esbuild / unrs-resolver は optionalDependencies のバイナリで動くため、
 # 依存パッケージ側のスクリプトは実行しない。
