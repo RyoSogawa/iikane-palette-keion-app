@@ -15,6 +15,7 @@ export const eventDetailSelect = {
   image: true,
   movie: true,
   driveLink: true,
+  recreationKingHeading: true,
   recreationKingUsers: {
     select: {
       user: {

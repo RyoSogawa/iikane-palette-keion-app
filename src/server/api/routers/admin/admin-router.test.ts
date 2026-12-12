@@ -71,6 +71,7 @@ const eventInput = {
   dateTo: new Date('2026-11-01T18:00:00+09:00'),
   movie: '',
   driveLink: '',
+  recreationKingHeading: '',
 };
 
 beforeEach(() => {
@@ -120,6 +121,20 @@ describe('admin ルーター', () => {
     expect(db.event.create).toHaveBeenCalledWith(
       expect.objectContaining({ data: expect.objectContaining({ isDraft: true }) as unknown }),
     );
+  });
+
+  it('レク王の見出しをイベントごとに保存する', async () => {
+    const db = createDb();
+
+    await callerFor(db).admin.event.update({
+      id: 'event-1',
+      data: { ...eventInput, recreationKingHeading: '今回のMVP' },
+    });
+
+    expect(db.event.update).toHaveBeenCalledWith({
+      where: { id: 'event-1' },
+      data: expect.objectContaining({ recreationKingHeading: '今回のMVP' }) as unknown,
+    });
   });
 
   it('公開状態を変えたら公開ページのキャッシュを消す', async () => {

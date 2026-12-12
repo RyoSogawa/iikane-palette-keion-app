@@ -5,6 +5,7 @@ import Link from 'next/link';
 
 import EventStatusBadge from '@/features/event/components/EventStatusBadge';
 import RecreationKingBadge from '@/features/event/components/RecreationKingBadge';
+import { DEFAULT_RECREATION_KING_HEADING } from '@/features/event/logics/recreation-king-heading';
 import { formatDateString } from '@/utils/date';
 
 import type { EventDetailPayload } from '@/server/api/routers/event/event-detail-select';
@@ -56,7 +57,7 @@ const EventDetail: React.FC<EventDetailProps> = ({ event, bandHref }) => {
       {event.recreationKingUsers.length > 0 && (
         <div>
           <Title order={2} size="h3" mt="xl">
-            レク王の方々
+            {event.recreationKingHeading ?? DEFAULT_RECREATION_KING_HEADING}
           </Title>
           <Stack mt="md">
             {event.recreationKingUsers.map(({ user }) => (
