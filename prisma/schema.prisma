@@ -137,20 +137,22 @@ model MyBestSong {
 }
 
 model Event {
-  id                  String                      @id @default(cuid())
-  createdAt           DateTime                    @default(now())
-  updatedAt           DateTime                    @updatedAt
-  name                String
-  description         String?
-  dateFrom            DateTime
-  dateTo              DateTime
-  image               String?
-  movie               String?
-  driveLink           String?
+  id                    String                      @id @default(cuid())
+  createdAt             DateTime                    @default(now())
+  updatedAt             DateTime                    @updatedAt
+  name                  String
+  description           String?
+  dateFrom              DateTime
+  dateTo                DateTime
+  image                 String?
+  movie                 String?
+  driveLink             String?
+  // null ならイベント詳細ページで既定の見出し（レク王の方々）を出す
+  recreationKingHeading String?
   // 管理画面から作るときは true で作成する。既存のイベントを公開のまま残すため既定値は false
-  isDraft             Boolean                     @default(false)
-  Band                Band[]
-  recreationKingUsers RecreationKingUserOnEvent[]
+  isDraft               Boolean                     @default(false)
+  Band                  Band[]
+  recreationKingUsers   RecreationKingUserOnEvent[]
 }
 
 model Band {

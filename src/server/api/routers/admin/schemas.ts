@@ -30,6 +30,7 @@ export const eventInputSchema = z
     dateTo: z.date(),
     movie: optionalHttpsUrl,
     driveLink: optionalHttpsUrl,
+    recreationKingHeading: optionalText(50),
   })
   .refine(({ dateFrom, dateTo }) => dateFrom <= dateTo, {
     message: '終了日時は開始日時より後にしてください',

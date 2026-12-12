@@ -84,6 +84,7 @@ export default async function AdminEventPage({ params }: Props) {
               dateTo: event.dateTo,
               movie: event.movie,
               driveLink: event.driveLink,
+              recreationKingHeading: event.recreationKingHeading,
             }}
           />
         </section>

@@ -9,6 +9,7 @@ const validEvent = {
   dateTo: new Date('2026-11-01T18:00:00+09:00'),
   movie: '',
   driveLink: '',
+  recreationKingHeading: '',
 };
 
 describe('eventInputSchema', () => {
@@ -17,7 +18,21 @@ describe('eventInputSchema', () => {
       description: null,
       movie: null,
       driveLink: null,
+      recreationKingHeading: null,
     });
+  });
+
+  it('レク王の見出しは前後の空白を除いて保存する', () => {
+    expect(
+      eventInputSchema.parse({ ...validEvent, recreationKingHeading: ' 今回のMVP ' })
+        .recreationKingHeading,
+    ).toBe('今回のMVP');
+  });
+
+  it('レク王の見出しが長すぎたら弾く', () => {
+    expect(
+      eventInputSchema.safeParse({ ...validEvent, recreationKingHeading: 'あ'.repeat(51) }).success,
+    ).toBe(false);
   });
 
   it('名前が空なら弾く', () => {

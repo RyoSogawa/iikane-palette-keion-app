@@ -11,6 +11,7 @@ import { useUnsavedChanges } from '@/features/admin/components/UnsavedChangesGua
 import { setSchemaErrors } from '@/features/admin/logics/form-errors';
 import { fromDateTimeLocal, toDateTimeLocal } from '@/features/admin/logics/jst';
 import { notifyError, notifySuccess } from '@/features/admin/logics/notifications';
+import { DEFAULT_RECREATION_KING_HEADING } from '@/features/event/logics/recreation-king-heading';
 import { eventInputSchema } from '@/server/api/routers/admin/schemas';
 import { api } from '@/trpc/react';
 
@@ -21,6 +22,7 @@ type EventFormValues = {
   dateTo: string;
   movie: string;
   driveLink: string;
+  recreationKingHeading: string;
 };
 
 export type EventFormProps = {
@@ -33,6 +35,7 @@ export type EventFormProps = {
     dateTo: Date;
     movie: string | null;
     driveLink: string | null;
+    recreationKingHeading: string | null;
   };
 };
 
@@ -43,6 +46,7 @@ const toFormValues = (event: EventFormProps['event']): EventFormValues => ({
   dateTo: event ? toDateTimeLocal(event.dateTo) : '',
   movie: event?.movie ?? '',
   driveLink: event?.driveLink ?? '',
+  recreationKingHeading: event?.recreationKingHeading ?? '',
 });
 
 /**
@@ -141,6 +145,13 @@ const EventForm: React.FC<EventFormProps> = ({ event }) => {
           type="url"
           {...register('driveLink')}
           error={errors.driveLink?.message}
+        />
+        <TextInput
+          label="レク王の見出し"
+          description="空欄なら既定の見出しを表示します"
+          placeholder={DEFAULT_RECREATION_KING_HEADING}
+          {...register('recreationKingHeading')}
+          error={errors.recreationKingHeading?.message}
         />
         <Button
           type="submit"
